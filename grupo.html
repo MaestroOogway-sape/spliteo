@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>SPLITEO - Grupo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: 'Poppins', sans-serif;
+        background: #f5f3ff;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .header {
+        background: white;
+        padding: 20px 32px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        box-shadow: 0 2px 12px rgba(92,77,255,0.07);
+      }
+
+      .back-btn {
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: #5c4dff;
+        padding: 4px 8px;
+        border-radius: 8px;
+      }
+
+      .grupo-icono {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #5c4dff, #a78bfa);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        flex-shrink: 0;
+      }
+
+      .grupo-info { flex: 1; }
+
+      .grupo-nombre {
+        font-size: 20px;
+        font-weight: 700;
+        color: #222;
+      }
+
+      .grupo-miembros {
+        font-size: 13px;
+        color: #999;
+      }
+
+      .grupo-saldo {
+        display: flex;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .saldo-item { text-align: right; }
+
+      .saldo-label {
+        font-size: 11px;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .saldo-monto {
+        font-size: 22px;
+        font-weight: 800;
+      }
+
+      .saldo-monto.positivo { color: #22c55e; }
+      .saldo-monto.negativo { color: #ef4444; }
+
+      /* CONTENIDO */
+      .contenido {
+        flex: 1;
+        padding: 32px;
+        max-width: 600px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .seccion-titulo {
+        font-size: 13px;
+        font-weight: 600;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+      }
+
+      .gastos-lista {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .gasto-card {
+        background: white;
+        border-radius: 14px;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        box-shadow: 0 4px 16px rgba(92,77,255,0.06);
+      }
+
+      .gasto-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        font-weight: 700;
+        color: white;
+        flex-shrink: 0;
+      }
+
+      .gasto-info { flex: 1; }
+
+      .gasto-descripcion {
+        font-size: 15px;
+        font-weight: 600;
+        color: #222;
+      }
+
+      .gasto-pagador {
+        font-size: 12px;
+        color: #999;
+      }
+
+      .gasto-derecha { text-align: right; }
+
+      .gasto-monto {
+        font-size: 16px;
+        font-weight: 700;
+        color: #222;
+      }
+
+      .gasto-fecha {
+        font-size: 11px;
+        color: #bbb;
+      }
+
+      /* FOOTER */
+      .footer {
+        background: white;
+        padding: 16px 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 -2px 12px rgba(92,77,255,0.07);
+      }
+
+      .top-usuario {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .top-avatar-wrap { position: relative; }
+
+      .top-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 700;
+        color: white;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      }
+
+      .corona {
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 18px;
+      }
+
+      .top-nombre {
+        font-size: 14px;
+        font-weight: 600;
+        color: #222;
+      }
+
+      .top-label {
+        font-size: 11px;
+        color: #999;
+      }
+
+      .footer-centro {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .btn-agregar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        border: none;
+        font-size: 32px;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgba(34,197,94,0.4);
+        transition: transform 0.2s;
+      }
+
+      .btn-agregar:hover { transform: scale(1.08); }
+
+      .btn-label {
+        font-size: 11px;
+        color: #999;
+      }
+
+      .gastos-totales { text-align: right; }
+
+      .total-monto {
+        font-size: 22px;
+        font-weight: 800;
+        color: #222;
+      }
+    </style>
+  </head>
+  <body>
+    <div style="text-align: center; padding: 10px; background: white; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 3px; color: #5c4dff; border-bottom: 1px solid #f0f0f0;">SPLITEO</div>
+    <div class="header">
+      <button class="back-btn">←</button>
+      <div class="grupo-icono">🏖️</div>
+      <div class="grupo-info">
+        <div class="grupo-nombre">Viaje a Punta</div>
+        <div class="grupo-miembros">4 integrantes</div>
+      </div>
+      <div class="grupo-saldo">
+        <div class="saldo-item">
+          <div class="saldo-label">Debés</div>
+          <div class="saldo-monto negativo">-$40</div>
+        </div>
+        <div class="saldo-item">
+          <div class="saldo-label">Te deben</div>
+          <div class="saldo-monto positivo">+$160</div>
+        </div>
+        <div class="saldo-item">
+          <div class="saldo-label">Tu saldo</div>
+          <div class="saldo-monto positivo">+$120</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contenido">
+      <div class="seccion-titulo">Gastos del grupo</div>
+      <div class="gastos-lista">
+
+        <div class="gasto-card">
+          <div class="gasto-avatar" style="background: linear-gradient(135deg, #5c4dff, #a78bfa)">A</div>
+          <div class="gasto-info">
+            <div class="gasto-descripcion">Ravioles</div>
+            <div class="gasto-pagador">Pagó Alejo</div>
+          </div>
+          <div class="gasto-derecha">
+            <div class="gasto-monto">$2400</div>
+            <div class="gasto-fecha">14 mar</div>
+          </div>
+        </div>
+
+        <div class="gasto-card">
+          <div class="gasto-avatar" style="background: linear-gradient(135deg, #f59e0b, #fbbf24)">M</div>
+          <div class="gasto-info">
+            <div class="gasto-descripcion">Supermercado</div>
+            <div class="gasto-pagador">Pagó Marcos</div>
+          </div>
+          <div class="gasto-derecha">
+            <div class="gasto-monto">$3800</div>
+            <div class="gasto-fecha">13 mar</div>
+          </div>
+        </div>
+
+        <div class="gasto-card">
+          <div class="gasto-avatar" style="background: linear-gradient(135deg, #ef4444, #f87171)">S</div>
+          <div class="gasto-info">
+            <div class="gasto-descripcion">Taxi al aeropuerto</div>
+            <div class="gasto-pagador">Pagó Sofia</div>
+          </div>
+          <div class="gasto-derecha">
+            <div class="gasto-monto">$1200</div>
+            <div class="gasto-fecha">12 mar</div>
+          </div>
+        </div>
+
+        <div class="gasto-card">
+          <div class="gasto-avatar" style="background: linear-gradient(135deg, #5c4dff, #a78bfa)">A</div>
+          <div class="gasto-info">
+            <div class="gasto-descripcion">Hotel primera noche</div>
+            <div class="gasto-pagador">Pagó Alejo</div>
+          </div>
+          <div class="gasto-derecha">
+            <div class="gasto-monto">$8000</div>
+            <div class="gasto-fecha">11 mar</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="top-usuario">
+        <div class="top-avatar-wrap">
+          <div class="corona">👑</div>
+          <div class="top-avatar">A</div>
+        </div>
+        <div>
+          <div class="top-nombre">Alejo Martinez</div>
+          <div class="top-label">Mayor gastador</div>
+        </div>
+      </div>
+
+      <div class="footer-centro">
+        <button class="btn-agregar">+</button>
+        <div class="btn-label">Agregar gasto</div>
+      </div>
+
+      <div class="gastos-totales">
+        <div class="saldo-label">Total del grupo</div>
+        <div class="total-monto">$15.400</div>
+      </div>
+    </div>
+
+  </body>
+</html>

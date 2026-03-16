@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>SPLITEO - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: 'Poppins', sans-serif;
+        background: #f5f3ff;
+        height: 100vh;
+        display: flex;
+        padding-top: 36px;
+      }
+
+      /* SIDEBAR */
+      .sidebar {
+        width: 260px;
+        background: white;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        padding: 32px 24px;
+        box-shadow: 2px 0 12px rgba(92,77,255,0.07);
+        flex-shrink: 0;
+      }
+
+      .perfil {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      .avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #5c4dff, #a78bfa);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: white;
+        font-weight: 700;
+      }
+
+      .perfil-nombre { font-size: 16px; font-weight: 700; color: #222; }
+      .perfil-email { font-size: 12px; color: #999; }
+
+      .decorativo {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .decorativo-inner {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(92,77,255,0.08), rgba(167,139,250,0.15));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+      }
+
+      .nav-links { display: flex; flex-direction: column; gap: 8px; }
+
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 14px;
+        color: #666;
+        cursor: pointer;
+        border: none;
+        background: none;
+        width: 100%;
+        text-align: left;
+        font-family: 'Poppins', sans-serif;
+        transition: background 0.2s;
+      }
+      .nav-link:hover { background: #f5f3ff; color: #5c4dff; }
+      .nav-link.danger:hover { background: #fff0f0; color: #ff4d4d; }
+
+      /* MAIN */
+      .main {
+        flex: 1;
+        padding: 40px;
+        overflow-y: auto;
+      }
+
+      .main-header { margin-bottom: 28px; }
+      .main-header h1 { font-size: 24px; font-weight: 700; color: #222; }
+      .main-header p { font-size: 14px; color: #999; margin-top: 4px; }
+
+      /* SALDOS */
+      .saldos {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+
+      .saldo-card {
+        background: white;
+        border-radius: 16px;
+        padding: 20px 24px;
+        box-shadow: 0 4px 16px rgba(92,77,255,0.07);
+      }
+
+      .saldo-label {
+        font-size: 12px;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+      }
+
+      .saldo-monto { font-size: 26px; font-weight: 800; }
+      .saldo-monto.positivo { color: #22c55e; }
+      .saldo-monto.negativo { color: #ef4444; }
+
+      /* DOS COLUMNAS */
+      .dos-columnas {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      .columna-titulo {
+        font-size: 15px;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 12px;
+      }
+
+      /* GRUPOS */
+      .grupos-lista { display: flex; flex-direction: column; gap: 8px; }
+
+      .grupo-card {
+        background: white;
+        border-radius: 12px;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 4px 16px rgba(92,77,255,0.06);
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .grupo-card:hover { transform: translateY(-2px); }
+
+      .grupo-icono {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #5c4dff, #a78bfa);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+
+      .grupo-info { flex: 1; }
+      .grupo-nombre { font-size: 14px; font-weight: 600; color: #222; }
+      .grupo-miembros { font-size: 11px; color: #999; margin-top: 1px; }
+
+      .grupo-saldo { font-size: 14px; font-weight: 700; }
+      .grupo-saldo.positivo { color: #22c55e; }
+      .grupo-saldo.negativo { color: #ef4444; }
+
+      .btn-nuevo-grupo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        border: 2px dashed #c4b5fd;
+        background: none;
+        color: #5c4dff;
+        font-family: 'Poppins', sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        transition: background 0.2s;
+      }
+      .btn-nuevo-grupo:hover { background: rgba(92,77,255,0.05); }
+
+      /* AMIGOS */
+      .amigos-seccion { display: flex; flex-direction: column; gap: 20px; }
+
+      .amigos-grupo-titulo {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .amigos-grupo-titulo.te-deben { color: #22c55e; }
+      .amigos-grupo-titulo.debes { color: #ef4444; }
+
+      .amigos-lista { display: flex; flex-direction: column; gap: 6px; }
+
+      .amigo-card {
+        background: white;
+        border-radius: 12px;
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 4px 16px rgba(92,77,255,0.06);
+      }
+
+      .amigo-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+        color: white;
+        flex-shrink: 0;
+      }
+
+      .amigo-nombre { flex: 1; font-size: 14px; font-weight: 600; color: #222; }
+
+      .amigo-monto { font-size: 14px; font-weight: 700; }
+      .amigo-monto.positivo { color: #22c55e; }
+      .amigo-monto.negativo { color: #ef4444; }
+    </style>
+  </head>
+  <body>
+    <div style="width: 100%; text-align: center; padding: 8px; background: white; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 3px; color: #5c4dff; border-bottom: 1px solid #f0f0f0; position: fixed; top: 0; left: 0; z-index: 100;">SPLITEO</div>
+    <div class="sidebar">
+      <div class="perfil">
+        <div class="avatar">A</div>
+        <div class="perfil-nombre">Alejo Martinez</div>
+        <div class="perfil-email">alejo@email.com</div>
+      </div>
+      <div class="decorativo">
+        <div class="decorativo-inner">💸</div>
+      </div>
+      <div class="nav-links">
+        <button class="nav-link">⚙️ Configuración</button>
+        <button class="nav-link danger">🚪 Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="main-header">
+        <h1>Hola, Alejo 👋</h1>
+        <p>Acá están tus grupos y saldos</p>
+      </div>
+
+      <div class="saldos">
+        <div class="saldo-card">
+          <div class="saldo-label">Saldo total</div>
+          <div class="saldo-monto positivo">+$240</div>
+        </div>
+        <div class="saldo-card">
+          <div class="saldo-label">Debés</div>
+          <div class="saldo-monto negativo">-$80</div>
+        </div>
+        <div class="saldo-card">
+          <div class="saldo-label">Te deben</div>
+          <div class="saldo-monto positivo">+$320</div>
+        </div>
+      </div>
+
+      <div class="dos-columnas">
+
+        <!-- GRUPOS -->
+        <div>
+          <div class="columna-titulo">Tus grupos</div>
+          <div class="grupos-lista">
+            <div class="grupo-card">
+              <div class="grupo-icono">🏖️</div>
+              <div class="grupo-info">
+                <div class="grupo-nombre">Viaje a Punta</div>
+                <div class="grupo-miembros">4 integrantes</div>
+              </div>
+              <div class="grupo-saldo positivo">+$120</div>
+            </div>
+            <div class="grupo-card">
+              <div class="grupo-icono">🏠</div>
+              <div class="grupo-info">
+                <div class="grupo-nombre">Casa compartida</div>
+                <div class="grupo-miembros">3 integrantes</div>
+              </div>
+              <div class="grupo-saldo negativo">-$80</div>
+            </div>
+            <div class="grupo-card">
+              <div class="grupo-icono">🍕</div>
+              <div class="grupo-info">
+                <div class="grupo-nombre">Salidas con amigos</div>
+                <div class="grupo-miembros">6 integrantes</div>
+              </div>
+              <div class="grupo-saldo positivo">+$200</div>
+            </div>
+          </div>
+          <button class="btn-nuevo-grupo">+ Agregar nuevo grupo</button>
+        </div>
+
+        <!-- AMIGOS -->
+        <div>
+          <div class="columna-titulo">Amigos</div>
+          <div class="amigos-seccion">
+
+            <div>
+              <div class="amigos-grupo-titulo te-deben">Te deben</div>
+              <div class="amigos-lista">
+                <div class="amigo-card">
+                  <div class="amigo-avatar" style="background: linear-gradient(135deg, #f59e0b, #fbbf24)">M</div>
+                  <div class="amigo-nombre">Marcos</div>
+                  <div class="amigo-monto positivo">+$180</div>
+                </div>
+                <div class="amigo-card">
+                  <div class="amigo-avatar" style="background: linear-gradient(135deg, #ef4444, #f87171)">S</div>
+                  <div class="amigo-nombre">Sofia</div>
+                  <div class="amigo-monto positivo">+$90</div>
+                </div>
+                <div class="amigo-card">
+                  <div class="amigo-avatar" style="background: linear-gradient(135deg, #06b6d4, #22d3ee)">L</div>
+                  <div class="amigo-nombre">Lucas</div>
+                  <div class="amigo-monto positivo">+$50</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="amigos-grupo-titulo debes">Debés</div>
+              <div class="amigos-lista">
+                <div class="amigo-card">
+                  <div class="amigo-avatar" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa)">V</div>
+                  <div class="amigo-nombre">Valentina</div>
+                  <div class="amigo-monto negativo">-$80</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </body>
+</html>

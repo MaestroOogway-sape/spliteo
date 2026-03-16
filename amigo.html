@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>SPLITEO - Amigo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: 'Poppins', sans-serif;
+        background: #f5f3ff;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .header {
+        background: white;
+        padding: 20px 32px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        box-shadow: 0 2px 12px rgba(92,77,255,0.07);
+      }
+
+      .back-btn {
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: #5c4dff;
+        padding: 4px 8px;
+        border-radius: 8px;
+      }
+
+      .amigo-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        font-weight: 700;
+        color: white;
+        flex-shrink: 0;
+      }
+
+      .amigo-info { flex: 1; }
+      .amigo-nombre { font-size: 20px; font-weight: 700; color: #222; }
+      .amigo-email { font-size: 13px; color: #999; margin-top: 2px; }
+
+      .saldo-header { text-align: right; }
+      .saldo-label {
+        font-size: 11px;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .saldo-monto { font-size: 26px; font-weight: 800; }
+      .saldo-monto.positivo { color: #22c55e; }
+      .saldo-monto.negativo { color: #ef4444; }
+
+      /* CONTENIDO */
+      .contenido {
+        flex: 1;
+        padding: 32px;
+        max-width: 1000px;
+        width: 100%;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: start;
+      }
+
+      .seccion-titulo {
+        font-size: 13px;
+        font-weight: 600;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+      }
+
+      /* IZQUIERDA */
+      .columna-izq {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .banco-lista { display: flex; flex-direction: column; gap: 8px; }
+
+      .banco-card {
+        background: white;
+        border-radius: 12px;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        box-shadow: 0 4px 16px rgba(92,77,255,0.06);
+      }
+
+      .banco-icono {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #5c4dff, #a78bfa);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+
+      .banco-info { flex: 1; }
+      .banco-nombre { font-size: 14px; font-weight: 600; color: #222; }
+      .banco-numero { font-size: 12px; color: #999; margin-top: 2px; }
+
+      .copiar-btn {
+        background: #f5f3ff;
+        border: none;
+        color: #5c4dff;
+        font-size: 12px;
+        font-weight: 600;
+        font-family: 'Poppins', sans-serif;
+        padding: 6px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .copiar-btn:hover { background: #ede9fe; }
+
+      .grupos-lista { display: flex; flex-direction: column; gap: 8px; }
+
+      .grupo-fila {
+        background: white;
+        border-radius: 12px;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        box-shadow: 0 4px 16px rgba(92,77,255,0.06);
+      }
+
+      .grupo-icono {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #5c4dff, #a78bfa);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+
+      .grupo-nombre { flex: 1; font-size: 14px; font-weight: 600; color: #222; }
+      .grupo-saldo { font-size: 14px; font-weight: 700; }
+      .grupo-saldo.positivo { color: #22c55e; }
+      .grupo-saldo.negativo { color: #ef4444; }
+
+      /* DERECHA */
+      .columna-der {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      /* SALDAR DEUDA */
+      .saldar-box {
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 4px 16px rgba(92,77,255,0.06);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .btn-saldar {
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        border: none;
+        color: white;
+        font-family: 'Poppins', sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        padding: 16px;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgba(34,197,94,0.3);
+        transition: transform 0.2s;
+      }
+      .btn-saldar:hover { transform: scale(1.02); }
+
+      .comprobante-area {
+        border: 2px dashed #c4b5fd;
+        border-radius: 12px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .comprobante-area:hover { background: rgba(92,77,255,0.03); }
+
+      .comprobante-icono { font-size: 28px; }
+      .comprobante-texto { font-size: 14px; font-weight: 600; color: #5c4dff; }
+      .comprobante-sub { font-size: 12px; color: #999; }
+
+      /* HISTORIAL */
+      .historial-lista { display: flex; flex-direction: column; gap: 8px; }
+
+      .historial-fila {
+        background: white;
+        border-radius: 12px;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        box-shadow: 0 4px 16px rgba(92,77,255,0.06);
+      }
+
+      .historial-icono {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        flex-shrink: 0;
+      }
+      .historial-icono.pago { background: rgba(34,197,94,0.1); }
+      .historial-icono.deuda { background: rgba(239,68,68,0.1); }
+
+      .historial-info { flex: 1; }
+      .historial-texto { font-size: 14px; font-weight: 600; color: #222; }
+      .historial-fecha { font-size: 12px; color: #999; margin-top: 2px; }
+
+      .historial-monto { font-size: 14px; font-weight: 700; }
+      .historial-monto.positivo { color: #22c55e; }
+      .historial-monto.negativo { color: #ef4444; }
+    </style>
+  </head>
+  <body>
+    <div style="text-align: center; padding: 10px; background: white; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 3px; color: #5c4dff; border-bottom: 1px solid #f0f0f0;">SPLITEO</div>
+    <div class="header">
+      <button class="back-btn">←</button>
+      <div class="amigo-avatar">M</div>
+      <div class="amigo-info">
+        <div class="amigo-nombre">Marcos</div>
+        <div class="amigo-email">marcos@email.com</div>
+      </div>
+      <div class="saldo-header">
+        <div class="saldo-label">Saldo con Marcos</div>
+        <div class="saldo-monto negativo">-$250</div>
+      </div>
+    </div>
+
+    <div class="contenido">
+
+      <!-- IZQUIERDA -->
+      <div class="columna-izq">
+
+        <div>
+          <div class="seccion-titulo">Información bancaria</div>
+          <div class="banco-lista">
+            <div class="banco-card">
+              <div class="banco-icono">🏦</div>
+              <div class="banco-info">
+                <div class="banco-nombre">Santander Pesos</div>
+                <div class="banco-numero">83945829</div>
+              </div>
+              <button class="copiar-btn">Copiar</button>
+            </div>
+            <div class="banco-card">
+              <div class="banco-icono">🏦</div>
+              <div class="banco-info">
+                <div class="banco-nombre">Itaú Pesos</div>
+                <div class="banco-numero">24897274</div>
+              </div>
+              <button class="copiar-btn">Copiar</button>
+            </div>
+            <div class="banco-card">
+              <div class="banco-icono">🏦</div>
+              <div class="banco-info">
+                <div class="banco-nombre">Brou</div>
+                <div class="banco-numero">903420348</div>
+              </div>
+              <button class="copiar-btn">Copiar</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="seccion-titulo">Grupos en común</div>
+          <div class="grupos-lista">
+            <div class="grupo-fila">
+              <div class="grupo-icono">🏖️</div>
+              <div class="grupo-nombre">Viaje a Punta</div>
+              <div class="grupo-saldo negativo">-$100</div>
+            </div>
+            <div class="grupo-fila">
+              <div class="grupo-icono">🏠</div>
+              <div class="grupo-nombre">Casa compartida</div>
+              <div class="grupo-saldo positivo">+$50</div>
+            </div>
+            <div class="grupo-fila">
+              <div class="grupo-icono">🍕</div>
+              <div class="grupo-nombre">Salidas con amigos</div>
+              <div class="grupo-saldo negativo">-$200</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- DERECHA -->
+      <div class="columna-der">
+
+        <div>
+          <div class="seccion-titulo">Saldar deuda</div>
+          <div class="saldar-box">
+            <button class="btn-saldar">💸 Saldar deuda con Marcos ($250)</button>
+            <div class="comprobante-area">
+              <div class="comprobante-icono">📎</div>
+              <div class="comprobante-texto">Adjuntar comprobante</div>
+              <div class="comprobante-sub">JPG, PNG o PDF — opcional</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="seccion-titulo">Historial</div>
+          <div class="historial-lista">
+            <div class="historial-fila">
+              <div class="historial-icono pago">✅</div>
+              <div class="historial-info">
+                <div class="historial-texto">Le pagaste a Marcos</div>
+                <div class="historial-fecha">10 mar 2025</div>
+              </div>
+              <div class="historial-monto negativo">-$300</div>
+            </div>
+            <div class="historial-fila">
+              <div class="historial-icono pago">✅</div>
+              <div class="historial-info">
+                <div class="historial-texto">Marcos te pagó</div>
+                <div class="historial-fecha">22 ene 2025</div>
+              </div>
+              <div class="historial-monto positivo">+$150</div>
+            </div>
+            <div class="historial-fila">
+              <div class="historial-icono pago">✅</div>
+              <div class="historial-info">
+                <div class="historial-texto">Le pagaste a Marcos</div>
+                <div class="historial-fecha">5 dic 2024</div>
+              </div>
+              <div class="historial-monto negativo">-$200</div>
+            </div>
+            <div class="historial-fila">
+              <div class="historial-icono pago">✅</div>
+              <div class="historial-info">
+                <div class="historial-texto">Marcos te pagó</div>
+                <div class="historial-fecha">18 nov 2024</div>
+              </div>
+              <div class="historial-monto positivo">+$80</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </body>
+</html>
